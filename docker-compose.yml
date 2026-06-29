@@ -1,0 +1,13 @@
+services:
+  pipeline:
+    build: .
+    env_file:
+      - .env
+    volumes:
+      - ./input:/data/input
+      - ./output:/data/output
+      - whisper-cache:/root/.cache/whisper
+    working_dir: /app
+
+volumes:
+  whisper-cache:
